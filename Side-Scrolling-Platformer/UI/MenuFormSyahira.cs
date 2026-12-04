@@ -11,6 +11,7 @@ namespace Side_Scrolling_Platformer.UI
 
         private Button btnStart;
         private Button btnInstructions;
+        private Button btnLeaderboard;
         private Button btnExit;
         private Button btnMusic;
         private Label lblTitle;
@@ -68,30 +69,34 @@ namespace Side_Scrolling_Platformer.UI
             cardPanel = new Panel
 
             {
-                Size = new Size(340, 320),
-                Location = new Point(230, 180),
+                Size = new Size(300, 360),
+                Location = new Point(250, 150),
                 BackColor = Color.FromArgb(40, 20, 25, 45) // Translucent Layer
             };
             // -------------------------------------------------------------
             // 4. Inisialisasi Tombol Kustom dengan Efek Hover
             // -------------------------------------------------------------
-            btnStart = CreateCustomButton("START GAME", new Point(45, 40),
+            btnStart = CreateCustomButton("START GAME", new Point(50, 30),
             Color.FromArgb(166, 102, 255));
-            btnInstructions = CreateCustomButton("CONTROLS", new Point(45, 120),
+            btnInstructions = CreateCustomButton("CONTROLS", new Point(50, 90),
             Color.FromArgb(255, 122, 89));
-            btnExit = CreateCustomButton("EXIT GAME", new Point(45, 200),
+            btnLeaderboard = CreateCustomButton("LEADERBOARD", new Point(50, 150),
+            Color.FromArgb(102, 255, 178));
+            btnExit = CreateCustomButton("EXIT GAME", new Point(50, 210),
             Color.FromArgb(92, 196, 255));
-            btnMusic = CreateCustomButton("MUSIC: ON", new Point(45, 260),
+            btnMusic = CreateCustomButton("MUSIC: ON", new Point(50, 270),
             Color.FromArgb(255, 105, 180));
-            btnMusic.Size = new Size(250, 40);
+            btnMusic.Size = new Size(200, 40);
             // Menghubungkan Event Handler Klik
             btnStart.Click += BtnStart_Click;
             btnInstructions.Click += BtnInstructions_Click;
+            btnLeaderboard.Click += BtnLeaderboard_Click;
             btnExit.Click += BtnExit_Click;
             btnMusic.Click += BtnMusic_Click;
             // Memasukkan Tombol ke dalam Card Panel
             cardPanel.Controls.Add(btnStart);
             cardPanel.Controls.Add(btnInstructions);
+            cardPanel.Controls.Add(btnLeaderboard);
             cardPanel.Controls.Add(btnExit);
             cardPanel.Controls.Add(btnMusic);
             // Memasukkan Komponen Utama ke Form
@@ -109,9 +114,9 @@ namespace Side_Scrolling_Platformer.UI
             {
                 Text = text,
                 Location = location,
-                Size = new Size(250, 50),
+                Size = new Size(200, 40),
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Consolas", 12, FontStyle.Bold),
+                Font = new Font("Consolas", 11, FontStyle.Bold),
                 ForeColor = Color.White,
                 BackColor = Color.FromArgb(20, 30, 50),
                 Cursor = Cursors.Hand
@@ -242,6 +247,13 @@ namespace Side_Scrolling_Platformer.UI
             MessageBoxIcon.Information
             );
         }
+
+        private void BtnLeaderboard_Click(object sender, EventArgs e)
+        {
+            HighScoreForm highScoreForm = new HighScoreForm();
+            highScoreForm.ShowDialog();
+        }
+
         private void BtnExit_Click(object sender, EventArgs e)
         {
             Application.Exit();
@@ -275,5 +287,9 @@ namespace Side_Scrolling_Platformer.UI
             }
         }
 
+        private void MenuFormSyahira_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
